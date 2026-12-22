@@ -1,0 +1,52 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+min_version = "2026.12"
+
+[tools]
+node = "24"
+pnpm = "12.23.0"
+typos = "1.53"
+
+[settings]
+experimental = true
+
+[hooks]
+postinstall = [
+  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
+  "mise generate git-pre-commit --write --hook pre-push --task pre-push",
+]
+
+[tasks.install]
+description = "Install the dependencies"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the development server"
+run = "pnpm dev"
+
+[tasks.test]
+description = "Run the unit tests"
+run = "pnpm test"
+
+[tasks.build]
+description = "Check the types and build the site"
+run = "pnpm build"
+
+[tasks.typos]
+description = "Check spelling with typos"
+run = "typos"
+
+[tasks.fmt]
+description = "Format every file with prettier"
+run = "pnpm fmt"
+
+[tasks.check-fmt]
+description = "Check formatting with prettier"
+run = "pnpm exec prettier --check ."
+
+[tasks.pre-commit]
+description = "Check what a commit must pass: formatting and spelling"
+depends = ["check-fmt", "typos"]
+
+[tasks.pre-push]
+description = "Check what a push must pass: the tests and the build"
+depends = ["test", "build"]
