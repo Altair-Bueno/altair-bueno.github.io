@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@astrojs/svelte": "^9.1.6",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "svelte": "^5.59.2",
